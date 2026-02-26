@@ -1,6 +1,12 @@
 #!/bin/bash
 # Ancient Echoes - VPS Deploy Script
+# Usage: bash deploy.sh <github-token>
 set -e
+
+if [ -z "$1" ]; then
+  echo "Usage: bash deploy.sh <github-token>"
+  exit 1
+fi
 
 echo "=== Ancient Echoes Deploy ==="
 
@@ -9,10 +15,11 @@ echo "[1/6] Backing up old code..."
 cd /var/www/the-isle-panel
 mv backend backend-old 2>/dev/null || true
 mv frontend frontend-old 2>/dev/null || true
+rm -rf repo 2>/dev/null || true
 
-# Clone repo
+# Clone private repo
 echo "[2/6] Cloning from GitHub..."
-git clone https://github.com/BeChamp7/the-isle-server.git repo
+git clone https://BeChamp7:$1@github.com/BeChamp7/the-isle-server.git repo
 
 # Setup backend
 echo "[3/6] Installing backend..."
